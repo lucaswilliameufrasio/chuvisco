@@ -1,6 +1,25 @@
 /** chuvisco: demoscene no terminal. Sem conteúdo, só clima. */
 import { drawShader, type Frame, type Key, matchesShortcut, rgb, runApp, text } from "tui"
 
+const VERSION = "0.1.0"
+
+const HELP = `chuvisco — demoscene no terminal
+
+uso:
+  chuvisco              abre a cena
+  chuvisco --version    mostra a versão
+  chuvisco --help       mostra esta ajuda`
+
+if (process.argv.includes("--help") || process.argv.includes("-h")) {
+  console.log(HELP)
+  process.exit(0)
+}
+
+if (process.argv.includes("--version") || process.argv.includes("-v")) {
+  console.log(`chuvisco ${VERSION}`)
+  process.exit(0)
+}
+
 const SCENES = ["plasma", "túnel", "estrelas", "chuva"] as const
 
 let scene = 0
@@ -118,11 +137,6 @@ function keys(key: Key): boolean {
     return true
   }
   return false
-}
-
-if (process.argv.includes("--version") || process.argv.includes("-v")) {
-  console.log("chuvisco 0.1.0")
-  process.exit(0)
 }
 
 runApp({ fps: 30, view, keys })
