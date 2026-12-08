@@ -1,6 +1,6 @@
 {
   "name": "chuvisco",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Demoscene no terminal: plasma, tunel, estrelas e chuva",
@@ -10,7 +10,10 @@
   "scripts": {
     "dev": "node src/main.ts",
     "build": "scriptc build src/main.ts -o chuvisco-bin",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "version:sync": "node scripts/version.mjs",
+    "prebuild": "node scripts/version.mjs",
+    "pretypecheck": "node scripts/version.mjs"
   },
   "dependencies": {
     "tui": "^0.2.1"

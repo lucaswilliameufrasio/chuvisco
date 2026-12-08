@@ -1,7 +1,7 @@
 /** chuvisco: demoscene no terminal. Sem conteúdo, só clima. */
 import { drawShader, type Frame, type Key, matchesShortcut, rgb, runApp, text } from "tui"
 
-const VERSION = "0.1.0"
+import { VERSION } from "./version.ts"
 
 const HELP = `chuvisco — demoscene no terminal
 
